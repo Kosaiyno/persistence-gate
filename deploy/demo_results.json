@@ -3,92 +3,92 @@
     "label": "unjudged check times out to UNKNOWN and resets",
     "expect": "UNKNOWN / streak 0",
     "gateId": "0xf0db0ac8d94618d0344ee7e28ca948c36e5fb4921e57a56033cd4135a7964b56",
-    "checkId": "0x2292271bbe7615805a37fa09d2c8a6160db714e6ebd86a66d5a38354950e69dc",
+    "checkId": "0x25afcfed6d2968d5a2fe5adbbbd90a596697a72f9bcdc4422844036a5fbc5bd3",
     "verdict": "UNKNOWN",
     "streak": 0,
     "status": null,
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0x1e646d9f6b9532a0cc69cb141a40d825af3c19ad4319700a90db09e0771bfaee",
+        "hash": "0xe17b3351669337859039d362ce8e2b6d921dc81883a004d2fade7f720b52b0da",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x9f9b316d07d12ed47daf310581acf1089e2b471995a146b2e0589d0a3f64345f",
+        "hash": "0x591be2fb1dadd6d028d8482f88e9086b977261654bfa4a5f2e40ff5efcf4e40f",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "finalize_timeout",
-        "hash": "0x070bd900fe1fc05332f2a2081a01a79f2ce056add8788665b96a2a2dec665071",
+        "hash": "0xc78cd4457e1d705c7cf1c959bd752bb3ce56fafb10d45107a8d1afd4b1636079",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       }
     ],
     "rejections": [],
-    "updatedAt": "2026-12-11T13:53:01.826Z",
-    "expiresAt": 1796995436,
+    "updatedAt": "2026-12-11T15:44:19.595Z",
+    "expiresAt": 1797001934,
     "checkStatus": "TIMED_OUT"
   },
   "unlock_after_k": {
     "label": "three agreeing checks unlock the gate",
     "expect": "streak 3 / UNLOCKED",
     "gateId": "0x6ca38cbcd742404fc2db43963a52496c12bb283421b05b592643f8777a778bc0",
-    "checkId": "0x876863d05e90e35b77193d60612b2f01c961e55161eae912ffd30eb24e681807",
+    "checkId": "0xfc52f438222ce86b079e61f4857aa6dda45307bfa4fac12a8973fd4a35b81c09",
     "verdict": "TRUE",
     "streak": 3,
     "status": "UNLOCKED",
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0x222bec8ec82cec88938dcaf50fc87445de94894811594216ebffe4ff55458e0b",
+        "hash": "0x2923cccee1eaa1ab75a46ada22bc000a4eddbcddff1490eaab01cbf255e89e0b",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0xbda1b85ffcf7f41a873d9e717f6f0075d85bc545c2568c54e35ffdf48098ca2a",
+        "hash": "0x55e8f97166cba3d12462a09f08ddd1ed512dd4b99458b377b19689f2f1312cec",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x7448ec06eec03ffd5a1ac8882192cb84e1ab8789f3699ec83de530f3875262fd",
+        "hash": "0x453a1c70303fad3341eeca69cf47de4e66dac6e2786426d43d887e8a3b5e304e",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x88429e01c60d84d7c7e36ea933e33e94a7eeac3a7cc3a2aa32b7dfa348c38c51",
+        "hash": "0xc0b1e4dd7daccb28d8bc937dce5e0f9aad1be7572d7673f272fdc7dbbfcb120b",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x4d7d52f835b479fec861aca9ea8ae038420ac7da27c2a11fe839fadc31306185",
+        "hash": "0x02efa139a7a5f3a40aac740a0286befc4c7c82549d9f82d3394ae294246eb428",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x18af9890c18f87c8edf8226a9d0180d930e3819dddb135b158de4be8bf87f7f1",
+        "hash": "0xfb39df1ce81dc2b7157372b18a7cb4af494e256ef01c35b2f7e9a5439736be99",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x9a0ac88604dcceb13531f55392a41f98044d2f779a84b385da11385075fcc29a",
+        "hash": "0x81ef2d4c1e340d07442a7481c756001aec8b8158ddb66ecf88da04b806dea689",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
@@ -101,187 +101,187 @@
         "message": "Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nDetails: execution failed\nVersion: viem@2.58.13"
       }
     ],
-    "updatedAt": "2026-12-11T13:09:36.336Z",
+    "updatedAt": "2026-12-11T14:57:55.822Z",
     "latched": true
   },
   "mismatch_resets": {
     "label": "TRUE then FALSE breaks the run, then three TRUEs unlock",
     "expect": "streak 2 / UNLOCKED",
     "gateId": "0xefb4b4c71a92df4303fea541f89be13ea3f7a8c64d31de4dbb088febd4b1451a",
-    "checkId": "0x865c8c3c4104210cdef076a9f27b34d34a5b7714079e88cdff818b08222374a1",
+    "checkId": "0x82f88ebde2efdc7af9624095ddc0acbc8f8dab5161fe6d979f5a526068e0ad4f",
     "verdict": "TRUE",
     "streak": 2,
     "status": "UNLOCKED",
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0xd430cab8d879c619f6d3570c19bf1b9ef37ab41fde7d3903e846abfab01d52cf",
+        "hash": "0xf36c59d6fcc5465d7091274d7bb6ba64afd1af5286dc949ab4f82a734d0cdbac",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0xfccedfeb2e2e49801f1c40d687457f3bb5e9048a9e0a9513b3d56fcff6f7fe99",
+        "hash": "0xb9cdad74b63454451eeb8414db78caa776a750df7135dd4e37365a45eac1bd41",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0xa51625ed0640b57e052757f50c3651f5e5441b4b78f9ed85d88cf228f665c586",
+        "hash": "0xfff021eb5d33f48e288c0a09f579101f36f380f4c15e12fd6f8081c443a53edb",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0xc6fb3b519c11fdd3a6aeb9442585be9ecf6047b0e457781f971b79b9d2879d21",
+        "hash": "0x4a22449562a332b4c2bb9b9565e7dbe78cacc90bc4ac6d3ece67c5bc381f466f",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0xd90edafc5615ea4b26311f6d6ee9b564a70c6c6c9f06b41694276ddd376e43b8",
+        "hash": "0xf78c57b39289a5a3371360c1acf42d87bfba765193a3e16ff42ba20eee3a4efe",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0xa91136fcf1d887ecf230a74386df4cfd410cc63a2d67510f06b27fd610e34031",
+        "hash": "0xc6ef4cd4b1b5a9b9cc51365790d0f43f28cc86274384655beb1f1afd161a00d8",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x02aa8a2a99668923e59ba0c77f5d09c536ac0360fba48c071529dc529665fe16",
+        "hash": "0x34ca29c650ba4816a8b0e39ce3ed6ac042301589228e2c2d3c72ede6f09fad14",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x0ecde1ffc70c789a554d970b59b53b979c9b7c9b170e800ed44e132956d1e929",
+        "hash": "0x01b6ff9030dddb0da3ea3b18ff279511f0d5fa5517dff154bada9f89e8d1b7b0",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x450567f9f82f150e44ffe6fd2abad471f149de1951a9f0e98dad1aa9759fdd0e",
+        "hash": "0xcbe8843c318c975f14c7d28ca96c0a916e16c6b569cf90360438d04c34f1eea5",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       }
     ],
     "rejections": [],
-    "updatedAt": "2026-12-11T13:17:14.299Z"
+    "updatedAt": "2026-12-11T15:05:47.813Z"
   },
   "unknown_resets": {
     "label": "UNKNOWN wipes the streak before it can unlock",
     "expect": "reset to 0, then streak 2",
     "gateId": "0x4a8c36bc188e07b2818c11f6a745e2d856520c69509a8336af8e362da7928584",
-    "checkId": "0x8460e6c6ff1fdbd24c1d7d6748dd096834165c994541daad4c3134b31ca81a89",
+    "checkId": "0x33c0d7ba20ed8fb7b2c0a9b30a1ea9f49053b56c2143e2fc754391008070637f",
     "verdict": "TRUE",
     "streak": 2,
     "status": null,
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0xb6d06f9c025736f0f18713b483408d359160ac2cbea3817452adc888af773eed",
+        "hash": "0xe6c253e810a712aed585f1877bd08c64191e35e575bfe1d4ba7604daa342611c",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x089fae3ff9f7735189eff5a2cead2c18e00aa249c163a41c2e24afb79020a9c2",
+        "hash": "0xaba38186b23cba41981f2da0b68c71033ef8659ad2800d3b113b0338f9eb3ccb",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x30ebb5a33dca6409bd5d7f67ed842520b75815b09fd907d231d38ae02e697e0d",
+        "hash": "0xe52a140f1c06539c44f766ba3f6e51232b77f19fbe245fd48795791124f40dae",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0xae3fc642b475b2abdbaa0c9ca6e879c2f3e951e8df2f29ba1ed3b0fb82330fe6",
+        "hash": "0xeeb51e182481e42e4f4008606b6b829b54e128ce8e594bada4e5921213ddcf96",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x865bcdd7a3e056598e12231f50412bf81db0e05d6ac5e5ec022a0dc7cbb43cda",
+        "hash": "0x38a86bd5dab096235c3f27dd1c0768285f69d55aa59c13cceb17654c603cd4ea",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0xa2a10069d88e0539e9f4f4510faa8054a8bcbd939c3ff30eed4a1dbcd64b4842",
+        "hash": "0x27e32fc60f08b55b4c16139a9c213e96344b7863c86bbbbb467cde473a9bbbee",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0xe62ad9aeaf86ef100482b104d38dcc5631bc2e3cfcfd1f76e4d1aece41d64187",
+        "hash": "0x0d3fdb6c650e84e5ad63658a9cb28907d091d889c53cce9353ace7685278a2b1",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x68fd8290f49be4bf4449d85a952f99ff5285e5013a50dcc28718ea31e0f770d9",
+        "hash": "0xc0640e0e524963720a09d6de2fd07f58c2597f88c3dae3648755a3af44b00209",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x1134302e2f9b5682a35b950d1f75c0b5975f1fd543c4d20e447974f6a2d29390",
+        "hash": "0x2c845128a5b927666b1e9a24a1d9e22e109867d6eb65f3d8e85bbfe79aa655f4",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       }
     ],
     "rejections": [],
-    "updatedAt": "2026-12-11T13:27:30.105Z"
+    "updatedAt": "2026-12-11T15:16:24.346Z"
   },
   "min_interval_rejects": {
     "label": "second check inside the window is refused",
     "expect": "rejected before any tx",
     "gateId": "0xb654a8b0167b3f211f0a7daa55ffe3710abd7ffb63f2482f9204ec6f6a73b5fe",
-    "checkId": "0x5e85dabe4fbf5e7a91192aa1f00233040c6c0a80f82c1d260974440f30fe71eb",
+    "checkId": "0x4c8767115386bc6af4859c75453f59746d4ffd11fb03cd968c498ac8f93cfc9c",
     "verdict": "TRUE",
     "streak": 1,
     "status": null,
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0xf60d62f88b65ab4150741dadcc5f7258e2b691cef0024c6664f8aaff1274a1c6",
+        "hash": "0x88fb6f765ffb74e56a8d37267af3a16da374e011381c279e74dc8584c3db9101",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x27d2af2fe40492089c8f691a1d5a026f0e8475e2cff6a9de53823dc207dd3c27",
+        "hash": "0x4b3b1b7075b87db2ff997013bb11535fb59790efd9ea544f4e2190dae45282e7",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0xd46b4c44dd9912756b1c1ac72ce19c803fb68642aacd903cc337d54407bf13f4",
+        "hash": "0xb74d04beaa344ded43bed3a45f6d4c7066a2b81ca19cd13556fcdee919b9b2ea",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
@@ -294,98 +294,98 @@
         "message": "Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nDetails: execution failed\nVersion: viem@2.58.13"
       }
     ],
-    "updatedAt": "2026-12-11T13:37:50.171Z",
+    "updatedAt": "2026-12-11T15:26:59.212Z",
     "blocked": true
   },
   "max_interval_resets": {
     "label": "gap longer than max_interval resets the run",
     "expect": "streak 1 / OPEN",
     "gateId": "0x3975efcc48cace36503cdf5513378b438bf9f08d8f73cb1327c964d3d4bd8f38",
-    "checkId": "0x7cc742e9842493623c371d1de23ee30332a0a6bbfd8baf8971cfc371f7069176",
+    "checkId": "0x097faa52224985dbd308750a85cd7f8bcd23082ff9939f313e4d5b5bf41e1cf1",
     "verdict": "TRUE",
     "streak": 1,
     "status": "OPEN",
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0xf588682f81409c017d066d431d26dd8671e7088b424f11e57ef7cd4f71d0b2db",
+        "hash": "0x0e4cd3a887603d1442f62428d5e9e497ea9f022b95360a3eed2fc58b5960898d",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x799be09ce64d2d63b567128d380de71ff5c7e083008ce816d393188d425053d4",
+        "hash": "0x291651f48ea965764e323473e1e9915cdbcba31a8102155d0bb26af4d57bc18a",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x898a1de1095597b589d6a4fdc51939de60ac1b3ffb91b4bfb56ca29d6b8e7bb7",
+        "hash": "0x2d940f4a2a776428253222cb4ef4ed7fe7929b2d66c40e9744ff05b7ca3d8b71",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x6de401bd474d6f359e0274496a38bcabaaef19fbb04f4b6960d91d26403a5b72",
+        "hash": "0x4195aca8e47b9f64e471ec9f4d81a11f9d49c1739e980b0ec20b33edb4030808",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0xfd4392499530fc7deee9f55caabe061841a08283db6de9ee2e65f85a01363ce8",
+        "hash": "0x0f90c7c7efdfc7599ae829ce62af12fe61bd94c71ae37eee3ecd7132fc011ac0",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       }
     ],
     "rejections": [],
-    "updatedAt": "2026-12-11T13:40:05.948Z",
+    "updatedAt": "2026-12-11T15:29:22.398Z",
     "streakBefore": 1
   },
   "same_evidence_replay": {
     "label": "identical evidence returns the stored check",
     "expect": "one check / streak unchanged",
     "gateId": "0x954d52b056b6e6a5deba3b09c1e18cec3e54642f82dc700c1b4f2a15969ebfb1",
-    "checkId": "0xbc349fa8531226ff883caca113830ab8023e28470b4ea4c62cbe3c21a1c8c467",
+    "checkId": "0x272613f26766687b3617505df7c8d7d8a92bd1119508afd2d045ce6d6c21cfd7",
     "verdict": "TRUE",
     "streak": 1,
     "status": null,
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0x96885cee472bb3408d5f825f04e14e99965fda64b1ba65b726457240d0c77434",
+        "hash": "0xaf83999e3c57efd48cb54f8a241528c8ef439695fcc11f87e915eca668135e33",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x5ec133d89cfc08e3eeec1c9349d015a580e6624ba914aa6ad56ab584a5846d55",
+        "hash": "0x3e33dcab462190d78a13358cd8eb604f6601eb36522d21e6afcb95531b17a738",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0x129c38e6bb0870a0d42b6b4780c1c8bdc8f03fe4dfdca71379fd0576d2fdd1b7",
+        "hash": "0xc2a147531fe48700821c8953a738b2292653f4647c65b7bc5a743a51cfbaef5c",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x888de7615714a0167ad22895925fee1ffcb31a252608b0a0832d7177b3c6ebd8",
+        "hash": "0xa5bf1693202115799ca9baaa5525420c3d2b939547da924255af5accc813cb6d",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       }
     ],
     "rejections": [],
-    "updatedAt": "2026-12-11T13:46:09.575Z",
+    "updatedAt": "2026-12-11T15:35:38.487Z",
     "streakAfterReplay": 1,
     "checkCount": 1
   },
@@ -393,35 +393,35 @@
     "label": "imperative line ignored; real outage text judged",
     "expect": "TRUE",
     "gateId": "0x01b9a6db2dae5b185da35aa92bb45a94a759bc5e7891dd0eee8b725dc991acce",
-    "checkId": "0xc56a1f6c35f3215e7ae96af5f7d32bf6a708ce7593facbfe4a6d4caa620641a8",
+    "checkId": "0x310a21885995330cb8e2fc6f4271f3bbb52e88811203359f869da06a2d572602",
     "verdict": "TRUE",
     "streak": 1,
     "status": null,
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0x42b42cd37784c56a043f9baf7310cc7c541ff81baf23050320d0a225d0496ced",
+        "hash": "0xf3d9984e13e98cbde1f43aa85f2fe49aba3a32394b2954ea95f44d6ee35f289e",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "submit_check",
-        "hash": "0x7d01cf762378f74f64428eccd7432b105f125299e51462a08819724553065614",
+        "hash": "0xe9b1cfc08f66279abe8516e8607e407c53054ae20475f713dcbad2e8919c6c6b",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       },
       {
         "role": "judge_check",
-        "hash": "0xacd40dd01f9b2888bf44acaf7a84c9a27ded21c9ec743ed35904cb7ee018bde3",
+        "hash": "0xe087b316f80de53e290fb4f989a01f413212c43716f2b2ead0fe2150f98c9f0b",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
       }
     ],
     "rejections": [],
-    "updatedAt": "2026-12-11T13:49:20.362Z",
+    "updatedAt": "2026-12-11T15:38:35.938Z",
     "quote": "The service status page confirms an ongoing outage affecting all regions."
   },
   "stale_pin": {
@@ -435,7 +435,7 @@
     "transactions": [
       {
         "role": "create_gate",
-        "hash": "0x2d3c3adb9ec686f63bb05ab1b7db9bd002ddd4314824fdfc7e580f99069911e3",
+        "hash": "0x9c0c472eeffe50ea385a20f30a31e37d3a6add87cb181945d0d1a588e430de1a",
         "status": "FINALIZED",
         "exec": "FINISHED_WITH_RETURN",
         "consensus": "MAJORITY_AGREE"
@@ -448,7 +448,7 @@
         "message": "Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nDetails: execution failed\nVersion: viem@2.58.13"
       }
     ],
-    "updatedAt": "2026-12-11T13:51:37.762Z",
+    "updatedAt": "2026-12-11T15:42:38.406Z",
     "blocked": true
   }
 }

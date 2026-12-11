@@ -4,9 +4,9 @@ A standalone GenLayer Intelligent Contract. A gated action unlocks only after th
 same judged question returns the same agreeing verdict across K consecutive,
 time-spaced checks — never after one model call.
 
-- **Contract:** `0xEd353f0007Dd0690Fc644FEa5A1a5998313740ef`
-- **Explorer:** <https://explorer-studio.genlayer.com/address/0xEd353f0007Dd0690Fc644FEa5A1a5998313740ef>
-- **Deploy tx:** `0x0fc4df66ea91e01cc0cc88b434a9c24eba4c317d919cf8b0fc0c3e40835b6755`
+- **Contract:** `0x50908fddE445a546AFd724d8d50964CbB7c4B26b`
+- **Explorer:** <https://explorer-studio.genlayer.com/address/0x50908fddE445a546AFd724d8d50964CbB7c4B26b>
+- **Deploy tx:** `0x5a8a532754d59edd5810f6b4012baed202a35b805f8840bf923950796ed04d8f`
 - **Network:** GenLayer StudioNet, chain `61999`
 
 ## The mechanism, in plain terms
@@ -77,8 +77,11 @@ for liveness. A pending check that is not judged within 900 seconds resolves to
 The model returns `verdict` + `quote`. Deterministic gates then enforce:
 
 - verdict is exactly `TRUE`, `FALSE` or `UNKNOWN`
-- `TRUE`/`FALSE` require a non-empty quote that every validator re-finds verbatim
-  in its own re-fetch of the pinned evidence
+- `TRUE`/`FALSE` require a non-empty quote of at least 12 characters that every
+  validator re-finds in its own re-fetch of the pinned evidence
+- the quote must appear as **one contiguous run of text** after whitespace
+  normalization; a quote assembled from separate sentences is rejected, because
+  a set of true fragments is not a true quotation
 - any parse failure, fetch failure, or unverifiable quote becomes `UNKNOWN`
 - only then does the streak transition run
 
@@ -101,7 +104,7 @@ unlocked                      iff max streak >= K
 ## Live demonstration
 
 Fixtures are synthetic status-page updates pinned to commit
-`7e77f54c26df661c0dd5953e705929b9cdb908b8` on `raw.githubusercontent.com`.
+`19a0504462e90413dfec8e0023762476a3d0c411` on `raw.githubusercontent.com`.
 
 | Case | Expected | Observed |
 |---|---|---|
@@ -126,11 +129,11 @@ Full data: `deploy/demo_results.json`, `deploy/run_summary.json`.
 From `deploy/proof.json`:
 
 - Deployed bytecode = local source: **byte parity `true`**
-- Size: `25,957` bytes; sha256 `f69f1af8512a09e4d5dc05846c2ef328f4b8b8717e5ff112cbed5db7ab0020db`
+- Size: `25,830` bytes; sha256 `f08cb951bb2579993927ce1a3df9fafff8caacbef59cbfd95e71c5712040c920`
 - GenVM runner hash: `1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`
 - `genlayer-js` `2.2.0`; deployment and proof commit
-  `7e77f54c26df661c0dd5953e705929b9cdb908b8`
-- Deploy tx `0x0fc4df66…35b6755`, `FINALIZED`, `MAJORITY_AGREE`
+  `19a0504462e90413dfec8e0023762476a3d0c411`
+- Deploy tx `0x5a8a5327…6ed04d8f`, `FINALIZED`, `MAJORITY_AGREE`
 
 ## Local tests
 
@@ -141,10 +144,14 @@ principle exercise the deterministic transitions.
 python -m unittest discover -s tests -v
 ```
 
-16 tests covering unlock, latch, mismatch reset, `UNKNOWN` reset, max/min
-interval, replay, stale pin, injection, verbatim quote, timeout, pending
-blocking, owner/judge permissions, question immutability and configuration
-bounds.
+21 tests covering unlock, latch, mismatch reset, `UNKNOWN` reset, max/min
+interval, replay, stale pin, injection, timeout, pending blocking, owner/judge
+permissions, question immutability and configuration bounds.
+
+Quote verification gets its own group: a complete contiguous quote is accepted,
+the same quote with different whitespace is accepted, a quote stitched from two
+separate lines is rejected, a stitched quote cannot advance the gate, and a
+quote shorter than 12 characters is rejected.
 
 ## Honest limits
 

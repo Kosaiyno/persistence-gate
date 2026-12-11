@@ -4,25 +4,25 @@
   "networkKey": "studionet",
   "chainId": 61999,
   "explorerUrl": "https://explorer-studio.genlayer.com",
-  "contractUrl": "https://explorer-studio.genlayer.com/address/0xEd353f0007Dd0690Fc644FEa5A1a5998313740ef",
-  "generatedAt": "2026-12-11T14:09:46.447Z",
-  "deploymentCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
-  "proofCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
-  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/7e77f54c26df661c0dd5953e705929b9cdb908b8",
-  "fixtureCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
+  "contractUrl": "https://explorer-studio.genlayer.com/address/0x50908fddE445a546AFd724d8d50964CbB7c4B26b",
+  "generatedAt": "2026-12-11T16:25:13.523Z",
+  "deploymentCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
+  "proofCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
+  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/19a0504462e90413dfec8e0023762476a3d0c411",
+  "fixtureCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
   "contracts": [
     {
       "name": "PersistenceGate",
-      "address": "0xEd353f0007Dd0690Fc644FEa5A1a5998313740ef",
+      "address": "0x50908fddE445a546AFd724d8d50964CbB7c4B26b",
       "sourceFile": "contracts/persistence_gate.py",
-      "deployedByteSize": 25957,
-      "localByteSize": 25957,
-      "deployedSha256": "f69f1af8512a09e4d5dc05846c2ef328f4b8b8717e5ff112cbed5db7ab0020db",
-      "localSha256": "f69f1af8512a09e4d5dc05846c2ef328f4b8b8717e5ff112cbed5db7ab0020db",
+      "deployedByteSize": 25830,
+      "localByteSize": 25830,
+      "deployedSha256": "f08cb951bb2579993927ce1a3df9fafff8caacbef59cbfd95e71c5712040c920",
+      "localSha256": "f08cb951bb2579993927ce1a3df9fafff8caacbef59cbfd95e71c5712040c920",
       "byteParity": true,
       "genvmRunner": "1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6",
-      "sourceLastCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
-      "deployTx": "0x0fc4df66ea91e01cc0cc88b434a9c24eba4c317d919cf8b0fc0c3e40835b6755",
+      "sourceLastCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
+      "deployTx": "0x5a8a532754d59edd5810f6b4012baed202a35b805f8840bf923950796ed04d8f",
       "deployStatus": "FINALIZED",
       "deployConsensus": "MAJORITY_AGREE"
     }
@@ -43,6 +43,6 @@
     "errors": 0,
     "onchainRejections": 0,
     "deterministicRejections": 3,
-    "updatedAt": "2026-12-11T13:53:01.827Z"
+    "updatedAt": "2026-12-11T15:44:19.596Z"
   }
 }
