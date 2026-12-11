@@ -86,17 +86,10 @@ Temporal equality is deterministic: `last_verdict` is stored on-chain, so whethe
 the new verdict matches the previous one is decided by code, not by the model.
 The model never sees the current streak and cannot be asked to "keep it going".
 
-## Why this is not a reskin
+## The invariant
 
-| Prior mechanism | Its invariant | Difference here |
-|---|---|---|
-| Narrowing Authorization Ledger | an allowlist that only shrinks; removal is permanent | This state is a counter that rises and falls. Nothing is removed, and no tag set exists. |
-| Evidence Retraction Registry | evidence itself is valid or retracted | Evidence is disposable input; the stored object is a streak over a fixed question. |
-| NexusDAG | invalidation propagates along dependencies | There is no graph and no propagation; checks are independent samples of one question. |
-| Delegated Task Handoff | authority moves between parties | Nothing is transferred; the gate simply withholds an unlock until confidence is temporal. |
-| Claim–Capability Coherence Gate | one stateless comparison of claim vs code | This is stateful across time and its output is a threshold decision, not a coherence label. |
-
-The invariant is temporal stability of one repeated question:
+The gate stores one counter and one remembered verdict. Its whole behaviour is
+temporal stability of a single repeated question:
 
 ```
 streak(t+1) = streak(t) + 1   iff verdict(t+1) == verdict(t) and gap within bounds
