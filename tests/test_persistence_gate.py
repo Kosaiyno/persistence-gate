@@ -256,6 +256,43 @@ class PersistenceGateTests(unittest.TestCase):
         self.assertEqual(event["reason"], "quote_not_verified")
         self.assertEqual(self._streak(gid), 0)
 
+    def test_contiguous_quote_is_accepted(self):
+        self.assertTrue(self.c._quote_is_verifiable(TEXTS[0], QUOTES[0]))
+
+    def test_quote_with_different_whitespace_is_accepted(self):
+        spaced = "  The service status page\n\n   confirms an ongoing outage\n affecting all regions.  "
+        self.assertTrue(self.c._quote_is_verifiable(TEXTS[0], spaced))
+
+    def test_stitched_quote_from_separate_lines_is_rejected(self):
+        source = (
+            "Status update one. The outage remains active.\n"
+            "\n"
+            "Maintenance notice. All systems healthy and no outage is reported."
+        )
+        stitched = "Status update one.\nAll systems healthy and no outage is reported."
+        # Each line appears in the source, but the whole sentence pair never does.
+        self.assertTrue("Status update one." in source)
+        self.assertFalse(self.c._quote_is_verifiable(source, stitched))
+
+    def test_stitched_quote_cannot_advance_the_gate(self):
+        SOURCES[URLS[0]] = (
+            "Status update one. The outage remains active.\n"
+            "\n"
+            "Maintenance notice. All systems healthy and no outage is reported."
+        )
+        gid = self._create()
+        event = self._judge(
+            self._submit(gid, 0),
+            "TRUE",
+            "Status update one.\nAll systems healthy and no outage is reported.",
+        )
+        self.assertEqual(event["verdict"], "UNKNOWN")
+        self.assertEqual(event["reason"], "quote_not_verified")
+        self.assertEqual(self._streak(gid), 0)
+
+    def test_short_quote_is_rejected(self):
+        self.assertFalse(self.c._quote_is_verifiable(TEXTS[0], "outage"))
+
     # -- timing / lifecycle --------------------------------------------
 
     def test_expired_check_resets(self):

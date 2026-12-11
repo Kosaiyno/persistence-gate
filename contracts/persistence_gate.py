@@ -546,21 +546,14 @@ class PersistenceGate(gl.Contract):
             index = pos + len(needle)
 
     def _quote_is_verifiable(self, source_text: str, quote: str) -> bool:
+        # The quote must appear as one contiguous run of words in the source.
+        # Lines are never validated independently: a quote stitched together
+        # from unrelated sentences is not a quote of the evidence.
         normalized_source = " ".join(str(source_text).split())
         normalized_quote = " ".join(str(quote).split())
         if len(normalized_quote) < 12:
             return False
-        if normalized_quote in normalized_source:
-            return True
-        verified = []
-        for raw_line in str(quote).split("\n"):
-            line = " ".join(raw_line.strip().split())
-            if not line:
-                continue
-            if line not in normalized_source:
-                return False
-            verified.append(line)
-        return len(" ".join(verified)) >= 12
+        return normalized_quote in normalized_source
 
     def _parse_verdict(self, raw: str):
         cleaned = str(raw).strip()
