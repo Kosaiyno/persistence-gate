@@ -1,0 +1,48 @@
+{
+  "project": "Persistence Gate",
+  "network": "Genlayer Studio Network",
+  "networkKey": "studionet",
+  "chainId": 61999,
+  "explorerUrl": "https://explorer-studio.genlayer.com",
+  "contractUrl": "https://explorer-studio.genlayer.com/address/0xEd353f0007Dd0690Fc644FEa5A1a5998313740ef",
+  "generatedAt": "2026-12-11T14:09:46.447Z",
+  "deploymentCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
+  "proofCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
+  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/7e77f54c26df661c0dd5953e705929b9cdb908b8",
+  "fixtureCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
+  "contracts": [
+    {
+      "name": "PersistenceGate",
+      "address": "0xEd353f0007Dd0690Fc644FEa5A1a5998313740ef",
+      "sourceFile": "contracts/persistence_gate.py",
+      "deployedByteSize": 25957,
+      "localByteSize": 25957,
+      "deployedSha256": "f69f1af8512a09e4d5dc05846c2ef328f4b8b8717e5ff112cbed5db7ab0020db",
+      "localSha256": "f69f1af8512a09e4d5dc05846c2ef328f4b8b8717e5ff112cbed5db7ab0020db",
+      "byteParity": true,
+      "genvmRunner": "1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6",
+      "sourceLastCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
+      "deployTx": "0x0fc4df66ea91e01cc0cc88b434a9c24eba4c317d919cf8b0fc0c3e40835b6755",
+      "deployStatus": "FINALIZED",
+      "deployConsensus": "MAJORITY_AGREE"
+    }
+  ],
+  "runtime": {
+    "runner": "py-genlayer",
+    "hash": "1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6",
+    "version": "GenVM Python SDK v0.2.1 series (runner hash content-addressed)"
+  },
+  "sdks": {
+    "genlayerJs": "2.2.0",
+    "genlayerPy": "not a dependency of this repo; the contract runtime is the py-genlayer runner pinned above"
+  },
+  "demo": {
+    "cases": 9,
+    "transactions": 44,
+    "finalized": 44,
+    "errors": 0,
+    "onchainRejections": 0,
+    "deterministicRejections": 3,
+    "updatedAt": "2026-12-11T13:53:01.827Z"
+  }
+}

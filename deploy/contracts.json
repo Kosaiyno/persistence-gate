@@ -4,5 +4,13 @@
   "networkKey": "studionet",
   "chainId": 61999,
   "explorerUrl": "https://explorer-studio.genlayer.com",
-  "fixtureBase": ""
+  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/7e77f54c26df661c0dd5953e705929b9cdb908b8",
+  "fixtureCommit": "7e77f54c26df661c0dd5953e705929b9cdb908b8",
+  "PersistenceGate": {
+    "address": "0xEd353f0007Dd0690Fc644FEa5A1a5998313740ef",
+    "deployTx": "0x0fc4df66ea91e01cc0cc88b434a9c24eba4c317d919cf8b0fc0c3e40835b6755",
+    "status": "FINALIZED",
+    "exec": "FINISHED_WITH_RETURN",
+    "consensus": "MAJORITY_AGREE"
+  }
 }
