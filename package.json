@@ -7,6 +7,7 @@
     "deploy:preflight": "node scripts/deploy.js --preflight",
     "deploy": "node scripts/deploy.js",
     "demo": "node scripts/run_demo.js",
+    "repin": "node scripts/repin.js",
     "proof": "node scripts/proof.js"
   },
   "dependencies": {

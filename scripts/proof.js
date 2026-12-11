@@ -64,8 +64,14 @@ function packageVersion(name) {
     explorerUrl: config.explorerUrl,
     contractUrl: `${config.explorerUrl}/address/${address}`,
     generatedAt: new Date().toISOString(),
-    deploymentCommit: git('log -1 --format=%H -- contracts'),
-    proofCommit: git('rev-parse HEAD'),
+    sourceCommit: git('log -1 --format=%H -- contracts'),
+    evidenceCommit: git('log -1 --format=%H -- deploy/demo_results.json deploy/run_summary.json'),
+    repoHeadAtGeneration: git('rev-parse HEAD'),
+    manifestNote:
+      'sourceCommit is the commit that last changed the contract source. ' +
+      'evidenceCommit is the commit that last changed the demo evidence. ' +
+      'The manifest is generated after both and is itself committed last, ' +
+      'so it never claims to describe its own commit.',
     fixtureBase: config.fixtureBase,
     fixtureCommit: config.fixtureCommit || null,
     contracts: [contract],

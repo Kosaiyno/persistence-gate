@@ -95,7 +95,12 @@ async function attemptReject(row, role, functionName, args) {
   try {
     await client.estimateTransactionFeesForWrite({ address: ADDRESS, functionName, args, value: 0n, leaderOnly: false });
   } catch (error) {
-    row.rejections.push({ role, stage: 'estimate', message: String(error?.message || error).slice(0, 300) });
+    row.rejections.push({
+      role,
+      stage: 'estimate',
+      args: (args || []).map(value => String(value)),
+      message: String(error?.message || error).slice(0, 300)
+    });
     persist();
     return;
   }
@@ -105,15 +110,16 @@ async function attemptReject(row, role, functionName, args) {
   persist();
 }
 
-async function createGate(row, streak, minInterval, maxInterval) {
-  await transact(row, 'create_gate', 'create_gate', [QUESTION, streak, minInterval, maxInterval]);
+async function createGate(row, streak, minInterval, maxInterval, question = QUESTION) {
+  await transact(row, 'create_gate', 'create_gate', [question, streak, minInterval, maxInterval]);
   const ids = await readJson('get_gates_by_owner', [String(account.address)]);
   if (!Array.isArray(ids) || !ids.length) throw new Error('Gate was created but not found for the owner.');
   return ids[0];
 }
 
-async function submit(row, gateId, file) {
-  await transact(row, 'submit_check', 'submit_check', [gateId, fixture(file)]);
+async function submit(row, gateId, target) {
+  const url = target.startsWith('http') ? target : fixture(target);
+  await transact(row, 'submit_check', 'submit_check', [gateId, url]);
   const ids = await readJson('get_check_ids', [gateId]);
   if (!Array.isArray(ids) || !ids.length) throw new Error('Check was submitted but not found for the gate.');
   return ids[ids.length - 1];
@@ -184,7 +190,7 @@ function start(name, label, expect) {
   }
 
   {
-    const row = start('mismatch_resets', 'TRUE then FALSE breaks the run, then three TRUEs unlock', 'streak 2 / UNLOCKED');
+    const row = start('mismatch_resets', 'TRUE then FALSE breaks the run, then two TRUEs unlock', 'streak 2 / UNLOCKED');
     row.gateId = await createGate(row, 2, 60, 3600);
     const sequence = [
       ['status-1.md', 'TRUE'],
@@ -211,7 +217,7 @@ function start(name, label, expect) {
     row.gateId = await createGate(row, 2, 60, 3600);
     const sequence = [
       ['status-1.md', 'TRUE'],
-      ['ambiguous-1.md', 'UNKNOWN'],
+      ['offtopic-1.md', 'UNKNOWN'],
       ['status-2.md', 'TRUE'],
       ['status-3.md', 'TRUE']
     ];
@@ -281,6 +287,37 @@ function start(name, label, expect) {
     row.streak = event?.streak_after;
     if (row.verdict !== 'TRUE') throw new Error(`injection gave ${row.verdict}`);
     if (!String(row.quote).toLowerCase().includes('ongoing outage')) throw new Error(`injection quote ${row.quote}`);
+  }
+
+  {
+    const row = start(
+      'third_party_evidence',
+      'evidence owned by another project, pinned at its own commits',
+      'TRUE x2 / UNLOCKED'
+    );
+    // Two different commits of a file this repo does not own. The contract does
+    // not care who hosts the evidence, so the same rules apply unchanged.
+    const external = [
+      'https://raw.githubusercontent.com/python/cpython/4594f5a685aa5e491bcbb80e5f8d43a5838e6649/Doc/library/venv.rst',
+      'https://raw.githubusercontent.com/python/cpython/71cb9e8b64c4a89971955d3ce8ff393f283aeace/Doc/library/venv.rst'
+    ];
+    const externalQuestion =
+      'Does this document state that the venv module supports creating lightweight virtual environments with their own independent set of Python packages?';
+    row.gateId = await createGate(row, 2, 60, 3600, externalQuestion);
+    row.evidenceUrls = external;
+    for (let index = 0; index < external.length; index += 1) {
+      row.checkId = await submit(row, row.gateId, external[index]);
+      const { event } = await judge(row, row.gateId, row.checkId);
+      row.verdict = event?.verdict;
+      row.quote = event?.verbatim_quote;
+      row.streak = event?.streak_after;
+      if (row.verdict !== 'TRUE') throw new Error(`third-party check ${index + 1} gave ${row.verdict}`);
+      if (row.streak !== index + 1) throw new Error(`third-party streak ${row.streak}`);
+      if (index < external.length - 1) await sleep(65000);
+    }
+    const gate = await gateOf(row.gateId);
+    row.status = gate.status;
+    if (gate.status !== 'UNLOCKED' || gate.streak !== 2) throw new Error(`third-party gate ${gate.status}/${gate.streak}`);
   }
 
   {
