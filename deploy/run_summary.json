@@ -3,7 +3,8 @@
   "transactions": 49,
   "finalized": 49,
   "errors": 0,
+  "consensusRetries": 0,
   "onchainRejections": 0,
   "deterministicRejections": 3,
-  "updatedAt": "2026-12-12T08:49:37.321Z"
+  "updatedAt": "2026-12-12T11:14:42.639Z"
 }

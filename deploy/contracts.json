@@ -4,11 +4,11 @@
   "networkKey": "studionet",
   "chainId": 61999,
   "explorerUrl": "https://explorer-studio.genlayer.com",
-  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/49e19271cbd3925d653e7492798320bb69e8a991",
-  "fixtureCommit": "49e19271cbd3925d653e7492798320bb69e8a991",
+  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/e75e231f97ef695d488ee73f0c6941ad132cf29e",
+  "fixtureCommit": "e75e231f97ef695d488ee73f0c6941ad132cf29e",
   "PersistenceGate": {
-    "address": "0x50908fddE445a546AFd724d8d50964CbB7c4B26b",
-    "deployTx": "0x5a8a532754d59edd5810f6b4012baed202a35b805f8840bf923950796ed04d8f",
+    "address": "0x2B8e7061DbD2d503f357b5F2F31Dbe28329b5e61",
+    "deployTx": "0x209ef87a248e7ce66f326329188c4208502e2e962b8911a6bd8edf304dcf23d5",
     "status": "FINALIZED",
     "exec": "FINISHED_WITH_RETURN",
     "consensus": "MAJORITY_AGREE"

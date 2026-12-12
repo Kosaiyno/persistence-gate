@@ -39,8 +39,37 @@ function persist() {
   fs.writeFileSync(resultsFile, JSON.stringify(results, null, 2));
 }
 
+// The StudioNet gateway occasionally answers with an HTML error page instead of
+// JSON, or drops the connection. Those are not verdicts: retry them, and never
+// record them as contract rejections.
+function isTransient(error) {
+  const text = String(error?.message || error);
+  return /DOCTYPE|fetch failed|ECONNRESET|ETIMEDOUT|socket hang up|timed out|Bad Gateway|Service Unavailable|502|503|504|network/i.test(text);
+}
+
+async function withRetry(label, fn, attempts = 8) {
+  let last;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await fn();
+    } catch (error) {
+      last = error;
+      if (!isTransient(error) || attempt === attempts) throw error;
+      const wait = Math.min(30000, 2000 * attempt);
+      console.log(
+        `  ... RPC retry ${attempt}/${attempts} (${label}) in ${wait / 1000}s: ` +
+        String(error?.message || error).slice(0, 80).replace(/\s+/g, ' ')
+      );
+      await sleep(wait);
+    }
+  }
+  throw last;
+}
+
 async function readJson(functionName, args) {
-  const raw = await client.readContract({ address: ADDRESS, functionName, args });
+  const raw = await withRetry(`read ${functionName}`, () =>
+    client.readContract({ address: ADDRESS, functionName, args })
+  );
   try {
     return JSON.parse(String(raw));
   } catch {
@@ -75,26 +104,66 @@ function record(row, role, transaction) {
   return entry;
 }
 
-async function transact(row, role, functionName, args, allowFailure = false) {
-  const fees = await client.estimateTransactionFeesForWrite({
-    address: ADDRESS, functionName, args, value: 0n, leaderOnly: false
-  });
-  const hash = await client.writeContract({
-    address: ADDRESS, functionName, args, value: 0n, leaderOnly: false,
-    fees: { distribution: fees.distribution, feeValue: fees.feeValue, messageAllocations: fees.messageAllocations || [] }
-  });
-  const transaction = await waitFinalized(hash);
-  const entry = record(row, role, { ...transaction, hash });
-  if (!allowFailure && entry.exec !== 'FINISHED_WITH_RETURN') {
-    throw new Error(`${functionName} tx ${hash} did not execute (${entry.exec || 'unknown'}).`);
+// FINISHED_WITH_RETURN only says the leader ran. State is committed only when
+// validators agreed. A TIMEOUT leaves the state untouched, so the same call can
+// safely be submitted again.
+function consensusApplied(transaction) {
+  const result = String(transaction.result_name || '').toUpperCase();
+  return result === '' || result === 'MAJORITY_AGREE' || result === 'SUCCESS';
+}
+
+async function transact(row, role, functionName, args, allowFailure = false, attempts = 4) {
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const fees = await withRetry(`estimate ${functionName}`, () =>
+      client.estimateTransactionFeesForWrite({
+        address: ADDRESS, functionName, args, value: 0n, leaderOnly: false
+      })
+    );
+    const hash = await withRetry(`write ${functionName}`, () =>
+      client.writeContract({
+        address: ADDRESS, functionName, args, value: 0n, leaderOnly: false,
+        fees: { distribution: fees.distribution, feeValue: fees.feeValue, messageAllocations: fees.messageAllocations || [] }
+      })
+    );
+    const transaction = await withRetry(`receipt ${functionName}`, () => waitFinalized(hash));
+
+    if (consensusApplied(transaction)) {
+      const entry = record(row, role, { ...transaction, hash });
+      if (!allowFailure && entry.exec !== 'FINISHED_WITH_RETURN') {
+        throw new Error(`${functionName} tx ${hash} did not execute (${entry.exec || 'unknown'}).`);
+      }
+      return entry;
+    }
+
+    // Not applied. Record the attempt as a retry, not as a transaction, then
+    // resubmit the identical call.
+    row.retries = row.retries || [];
+    row.retries.push({
+      role,
+      attempt,
+      hash,
+      consensus: String(transaction.result_name || '').toUpperCase(),
+      exec: transaction.txExecutionResultName || ''
+    });
+    persist();
+    console.log(
+      `  ... consensus ${row.retries[row.retries.length - 1].consensus} for ${role}; ` +
+      `state unchanged, retrying (${attempt}/${attempts})`
+    );
+    await sleep(15000);
   }
-  return entry;
+  throw new Error(`${role} never reached consensus after ${attempts} attempts`);
 }
 
 async function attemptReject(row, role, functionName, args) {
   try {
-    await client.estimateTransactionFeesForWrite({ address: ADDRESS, functionName, args, value: 0n, leaderOnly: false });
+    await withRetry(`reject-check ${functionName}`, () =>
+      client.estimateTransactionFeesForWrite({ address: ADDRESS, functionName, args, value: 0n, leaderOnly: false })
+    );
   } catch (error) {
+    // A gateway hiccup is not a rejection. Only a deterministic execution
+    // failure may be recorded as evidence that the contract refused the input.
+    if (isTransient(error)) throw error;
     row.rejections.push({
       role,
       stage: 'estimate',
@@ -142,7 +211,7 @@ async function judge(row, gateId, checkId) {
 function start(name, label, expect) {
   const row = {
     label, expect, gateId: null, checkId: null, verdict: null,
-    streak: null, status: null, transactions: [], rejections: [],
+    streak: null, status: null, transactions: [], rejections: [], retries: [],
     updatedAt: new Date().toISOString()
   };
   results[name] = row;
@@ -152,7 +221,9 @@ function start(name, label, expect) {
 }
 
 (async () => {
-  const networkId = await client.request({ method: 'eth_chainId', params: [] });
+  const networkId = await withRetry('chainId', () =>
+    client.request({ method: 'eth_chainId', params: [] })
+  );
   if (BigInt(networkId) !== BigInt(chain.id)) throw new Error(`RPC chain ID ${networkId} != ${chain.id}`);
 
   let expiring = null;
@@ -363,8 +434,9 @@ function start(name, label, expect) {
   const summary = {
     cases: Object.keys(results).length,
     transactions: transactions.length,
-    finalized: transactions.filter(tx => tx.status === 'FINALIZED' && tx.exec === 'FINISHED_WITH_RETURN' && !tx.rejected).length,
-    errors: transactions.filter(tx => !tx.rejected && (tx.status !== 'FINALIZED' || tx.exec !== 'FINISHED_WITH_RETURN')).length,
+    finalized: transactions.filter(tx => tx.status === 'FINALIZED' && tx.exec === 'FINISHED_WITH_RETURN' && tx.consensus === 'MAJORITY_AGREE' && !tx.rejected).length,
+    errors: transactions.filter(tx => !tx.rejected && (tx.status !== 'FINALIZED' || tx.exec !== 'FINISHED_WITH_RETURN' || tx.consensus !== 'MAJORITY_AGREE')).length,
+    consensusRetries: Object.values(results).reduce((n, row) => n + (row.retries || []).length, 0),
     onchainRejections: transactions.filter(tx => tx.rejected).length,
     deterministicRejections: Object.values(results).reduce((n, row) => n + (row.rejections || []).length, 0),
     updatedAt: new Date().toISOString()

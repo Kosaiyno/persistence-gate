@@ -4,27 +4,27 @@
   "networkKey": "studionet",
   "chainId": 61999,
   "explorerUrl": "https://explorer-studio.genlayer.com",
-  "contractUrl": "https://explorer-studio.genlayer.com/address/0x50908fddE445a546AFd724d8d50964CbB7c4B26b",
-  "generatedAt": "2026-12-12T08:54:35.665Z",
-  "sourceCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
+  "contractUrl": "https://explorer-studio.genlayer.com/address/0x2B8e7061DbD2d503f357b5F2F31Dbe28329b5e61",
+  "generatedAt": "2026-12-12T11:41:26.180Z",
+  "sourceCommit": "e75e231f97ef695d488ee73f0c6941ad132cf29e",
   "evidenceCommit": "b49bfec9dc0eb82d39a62923e2fa20e64ebb1e6d",
-  "repoHeadAtGeneration": "b49bfec9dc0eb82d39a62923e2fa20e64ebb1e6d",
+  "repoHeadAtGeneration": "e75e231f97ef695d488ee73f0c6941ad132cf29e",
   "manifestNote": "sourceCommit is the commit that last changed the contract source. evidenceCommit is the commit that last changed the demo evidence. The manifest is generated after both and is itself committed last, so it never claims to describe its own commit.",
-  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/49e19271cbd3925d653e7492798320bb69e8a991",
-  "fixtureCommit": "49e19271cbd3925d653e7492798320bb69e8a991",
+  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/e75e231f97ef695d488ee73f0c6941ad132cf29e",
+  "fixtureCommit": "e75e231f97ef695d488ee73f0c6941ad132cf29e",
   "contracts": [
     {
       "name": "PersistenceGate",
-      "address": "0x50908fddE445a546AFd724d8d50964CbB7c4B26b",
+      "address": "0x2B8e7061DbD2d503f357b5F2F31Dbe28329b5e61",
       "sourceFile": "contracts/persistence_gate.py",
-      "deployedByteSize": 25830,
-      "localByteSize": 25830,
-      "deployedSha256": "f08cb951bb2579993927ce1a3df9fafff8caacbef59cbfd95e71c5712040c920",
-      "localSha256": "f08cb951bb2579993927ce1a3df9fafff8caacbef59cbfd95e71c5712040c920",
+      "deployedByteSize": 28682,
+      "localByteSize": 28682,
+      "deployedSha256": "b339e58bd5521ea5135877d87d1638375ceb1954719f667391d10c975f8fa1ac",
+      "localSha256": "b339e58bd5521ea5135877d87d1638375ceb1954719f667391d10c975f8fa1ac",
       "byteParity": true,
       "genvmRunner": "1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6",
-      "sourceLastCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
-      "deployTx": "0x5a8a532754d59edd5810f6b4012baed202a35b805f8840bf923950796ed04d8f",
+      "sourceLastCommit": "e75e231f97ef695d488ee73f0c6941ad132cf29e",
+      "deployTx": "0x209ef87a248e7ce66f326329188c4208502e2e962b8911a6bd8edf304dcf23d5",
       "deployStatus": "FINALIZED",
       "deployConsensus": "MAJORITY_AGREE"
     }
@@ -43,8 +43,9 @@
     "transactions": 49,
     "finalized": 49,
     "errors": 0,
+    "consensusRetries": 0,
     "onchainRejections": 0,
     "deterministicRejections": 3,
-    "updatedAt": "2026-12-12T08:49:37.321Z"
+    "updatedAt": "2026-12-12T11:14:42.639Z"
   }
 }

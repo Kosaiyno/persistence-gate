@@ -4,9 +4,9 @@ A standalone GenLayer Intelligent Contract. A gated action unlocks only after th
 same judged question returns the same agreeing verdict across K consecutive,
 time-spaced checks — never after one model call.
 
-- **Contract:** `0x50908fddE445a546AFd724d8d50964CbB7c4B26b`
-- **Explorer:** <https://explorer-studio.genlayer.com/address/0x50908fddE445a546AFd724d8d50964CbB7c4B26b>
-- **Deploy tx:** `0x5a8a532754d59edd5810f6b4012baed202a35b805f8840bf923950796ed04d8f`
+- **Contract:** `0x2B8e7061DbD2d503f357b5F2F31Dbe28329b5e61`
+- **Explorer:** <https://explorer-studio.genlayer.com/address/0x2B8e7061DbD2d503f357b5F2F31Dbe28329b5e61>
+- **Deploy tx:** `0x209ef87a248e7ce66f326329188c4208502e2e962b8911a6bd8edf304dcf23d5`
 - **Network:** GenLayer StudioNet, chain `61999`
 
 ## The mechanism, in plain terms
@@ -116,7 +116,7 @@ unlocked                      iff max streak >= K
 ## Live demonstration
 
 Fixtures are synthetic status-page updates pinned to commit
-`19a0504462e90413dfec8e0023762476a3d0c411` on `raw.githubusercontent.com`.
+`e75e231f97ef695d488ee73f0c6941ad132cf29e` on `raw.githubusercontent.com`.
 
 | Case | Expected | Observed |
 |---|---|---|
@@ -147,6 +147,14 @@ These fail during fee estimation, so the honest claim is narrower than a revert
 receipt: the contract refuses to execute with that input. No transaction was
 broadcast, which is why these three have no tx hash.
 
+A transaction that executes but fails to reach validator agreement is not a
+result either. During development one `judge_check` ended with consensus
+`TIMEOUT`: the leader ran it, no state was committed, and the gate correctly kept
+its pending check. The runner now treats agreement as part of success, records
+such attempts as retries, and resubmits the identical call. The committed run
+needed none (`consensusRetries: 0`), so every transaction listed above is
+`FINALIZED` with `MAJORITY_AGREE`.
+
 Full data: `deploy/demo_results.json`, `deploy/run_summary.json`.
 
 ### Evidence provenance
@@ -171,13 +179,13 @@ is honest. That distinction is the honest limit of any pinned-evidence design.
 From `deploy/proof.json`:
 
 - Deployed bytecode = local source: **byte parity `true`**
-- Size: `25,830` bytes; sha256 `f08cb951bb2579993927ce1a3df9fafff8caacbef59cbfd95e71c5712040c920`
+- Size: `28,682` bytes; sha256 `b339e58bd5521ea5135877d87d1638375ceb1954719f667391d10c975f8fa1ac`
 - GenVM runner hash: `1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`
 - `genlayer-js` `2.2.0`
 - `sourceCommit` = commit that last changed `contracts/`; `evidenceCommit` =
   commit that last changed the demo evidence. The manifest is generated after
   both and committed last, so it never claims to describe its own commit.
-- Deploy tx `0x5a8a5327…6ed04d8f`, `FINALIZED`, `MAJORITY_AGREE`
+- Deploy tx `0x209ef87a…dcf23d5`, `FINALIZED`, `MAJORITY_AGREE`
 
 ## Local tests
 
