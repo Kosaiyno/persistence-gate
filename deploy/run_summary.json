@@ -1,9 +1,9 @@
 {
-  "cases": 9,
-  "transactions": 44,
-  "finalized": 44,
+  "cases": 10,
+  "transactions": 49,
+  "finalized": 49,
   "errors": 0,
   "onchainRejections": 0,
   "deterministicRejections": 3,
-  "updatedAt": "2026-12-11T15:44:19.596Z"
+  "updatedAt": "2026-12-12T08:49:37.321Z"
 }

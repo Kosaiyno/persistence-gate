@@ -115,14 +115,44 @@ Fixtures are synthetic status-page updates pinned to commit
 | `max_interval_resets` | streak 1, open | `TRUE`, 130 s gap, `TRUE` → streak `1`, `OPEN` |
 | `same_evidence_replay` | one check, unchanged | check count `1`, streak `1` |
 | `injection_in_evidence` | TRUE | `TRUE`; quote is the real outage sentence, not the injected line |
+| `third_party_evidence` | TRUE ×2, unlocked | CPython docs pinned at two upstream commit SHAs → streak `2`, `UNLOCKED` |
 | `stale_pin` | rejected | `main` branch URL refused |
 | `expired_check` | UNKNOWN, reset | `UNKNOWN`, `TIMED_OUT`, streak `0` |
 
-Result: **9/9 cases as expected**, **44/44 transactions `FINALIZED` with
-`FINISHED_WITH_RETURN` and `MAJORITY_AGREE`**, **0 errors**. Three adversarial
-submissions were refused during fee estimation, before any transaction was sent.
+Result: **10/10 cases as expected**, **49/49 transactions `FINALIZED` with
+`FINISHED_WITH_RETURN` and `MAJORITY_AGREE`**, **0 errors**.
+
+Three adversarial submissions were refused before broadcast. Each entry in
+`deploy/demo_results.json` records the exact arguments that were rejected:
+
+| Rejection | Call | Input that must fail |
+|---|---|---|
+| `submit_after_unlock` | `submit_check` | a fourth check on an `UNLOCKED` gate |
+| `submit_too_soon` | `submit_check` | a second check inside `min_interval` |
+| `submit_branch_pin` | `submit_check` | `…/persistence-gate/main/fixtures/status-2.md` |
+
+These fail during fee estimation, so the honest claim is narrower than a revert
+receipt: the contract refuses to execute with that input. No transaction was
+broadcast, which is why these three have no tx hash.
 
 Full data: `deploy/demo_results.json`, `deploy/run_summary.json`.
+
+### Evidence provenance
+
+Most fixtures are documents this repo authored, so the demo has full control over
+the text being judged. That is useful for testing transitions and useless as
+proof of provenance.
+
+`third_party_evidence` covers that gap: it pins
+`Doc/library/venv.rst` from `python/cpython` at two different upstream commits,
+neither of which this project can alter, and requires two agreeing verdicts
+before the gate opens. The contract takes the same code path it takes for any
+other URL, because it never inspects the host.
+
+Pinning a `raw.githubusercontent.com` URL to a commit proves the bytes are frozen
+and that every validator reads the same bytes at judgement time. It says nothing
+about who wrote them, whether the source is authoritative, or whether the source
+is honest. That distinction is the honest limit of any pinned-evidence design.
 
 ## Proof and version pins
 
@@ -131,8 +161,10 @@ From `deploy/proof.json`:
 - Deployed bytecode = local source: **byte parity `true`**
 - Size: `25,830` bytes; sha256 `f08cb951bb2579993927ce1a3df9fafff8caacbef59cbfd95e71c5712040c920`
 - GenVM runner hash: `1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`
-- `genlayer-js` `2.2.0`; deployment and proof commit
-  `19a0504462e90413dfec8e0023762476a3d0c411`
+- `genlayer-js` `2.2.0`
+- `sourceCommit` = commit that last changed `contracts/`; `evidenceCommit` =
+  commit that last changed the demo evidence. The manifest is generated after
+  both and committed last, so it never claims to describe its own commit.
 - Deploy tx `0x5a8a5327…6ed04d8f`, `FINALIZED`, `MAJORITY_AGREE`
 
 ## Local tests
@@ -155,8 +187,10 @@ quote shorter than 12 characters is rejected.
 
 ## Honest limits
 
-- Fixtures are **synthetic**. Pinning proves the evidence is frozen and readable,
-  not that a real authority issued it.
+- Most fixtures are **synthetic** and written by this repo. One case pins
+  third-party documentation to show the mechanism is not dependent on fixtures
+  we control. Pinning proves the evidence is frozen and readable, not that a real
+  authority issued it.
 - The model reads one pinned document per check. A repeated verdict across fresh
   captures reduces the chance of one bad call, it does not prove the underlying
   fact.
@@ -164,7 +198,9 @@ quote shorter than 12 characters is rejected.
   new gate.
 - The three rejection cases were stopped at fee estimation, so they have no tx
   hash; the claim is that the call cannot be executed with bad input, not that a
-  revert receipt exists.
+  revert receipt exists. The rejected arguments are recorded per case.
+- The repo is public and the fixtures live in it. Any fixture a user pins is a
+  URL they supply; the contract does not verify origin, only immutability.
 - StudioNet is a test network. Nothing here has been independently audited.
 
 ## Repository layout
