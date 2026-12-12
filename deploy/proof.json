@@ -5,11 +5,13 @@
   "chainId": 61999,
   "explorerUrl": "https://explorer-studio.genlayer.com",
   "contractUrl": "https://explorer-studio.genlayer.com/address/0x50908fddE445a546AFd724d8d50964CbB7c4B26b",
-  "generatedAt": "2026-12-11T16:25:13.523Z",
-  "deploymentCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
-  "proofCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
-  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/19a0504462e90413dfec8e0023762476a3d0c411",
-  "fixtureCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
+  "generatedAt": "2026-12-12T08:54:35.665Z",
+  "sourceCommit": "19a0504462e90413dfec8e0023762476a3d0c411",
+  "evidenceCommit": "b49bfec9dc0eb82d39a62923e2fa20e64ebb1e6d",
+  "repoHeadAtGeneration": "b49bfec9dc0eb82d39a62923e2fa20e64ebb1e6d",
+  "manifestNote": "sourceCommit is the commit that last changed the contract source. evidenceCommit is the commit that last changed the demo evidence. The manifest is generated after both and is itself committed last, so it never claims to describe its own commit.",
+  "fixtureBase": "https://raw.githubusercontent.com/Kosaiyno/persistence-gate/49e19271cbd3925d653e7492798320bb69e8a991",
+  "fixtureCommit": "49e19271cbd3925d653e7492798320bb69e8a991",
   "contracts": [
     {
       "name": "PersistenceGate",
@@ -37,12 +39,12 @@
     "genlayerPy": "not a dependency of this repo; the contract runtime is the py-genlayer runner pinned above"
   },
   "demo": {
-    "cases": 9,
-    "transactions": 44,
-    "finalized": 44,
+    "cases": 10,
+    "transactions": 49,
+    "finalized": 49,
     "errors": 0,
     "onchainRejections": 0,
     "deterministicRejections": 3,
-    "updatedAt": "2026-12-11T15:44:19.596Z"
+    "updatedAt": "2026-12-12T08:49:37.321Z"
   }
 }
