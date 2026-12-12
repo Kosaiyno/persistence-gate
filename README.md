@@ -46,7 +46,10 @@ Gate {
 Check {
   check_id, gate_id, evidence_url,
   status: PENDING | FINALIZED | TIMED_OUT,
-  submitted_at, expires_at, verdict, verbatim_quote,
+  submitted_at, expires_at, verdict,
+  verbatim_quote,          # at most 240 characters
+  quote_sha256,            # digest of the full verified quote
+  quote_truncated,
   streak_after, status_after, reason
 }
 ```
@@ -57,6 +60,10 @@ Storage: `gates`, `gates_by_owner`, `checks`, `check_ids_by_gate`,
 Bounds: `K` 2–10, `min_interval` ≥ 60 s, `max_interval` ≤ 30 days with
 `max > min`, question ≤ 2,000 chars, quote ≤ 8,000 chars, 128 history events,
 64 gates per owner.
+
+Stored quotes are capped at 240 characters with a SHA-256 digest of the full
+verified sentence. Without that cap, a gate with a full history could hold about
+a megabyte of prose for what is otherwise a small counter and a timestamp.
 
 ## Lifecycle
 
@@ -82,6 +89,11 @@ The model returns `verdict` + `quote`. Deterministic gates then enforce:
 - the quote must appear as **one contiguous run of text** after whitespace
   normalization; a quote assembled from separate sentences is rejected, because
   a set of true fragments is not a true quotation
+- the model sees at most the first 8,000 characters. When the document is longer,
+  the prompt says so and tells the model to answer `UNKNOWN` if the excerpt is
+  insufficient
+- the quote is verified against **that same excerpt**, not the whole document, so
+  text beyond the cut can never support a verdict
 - any parse failure, fetch failure, or unverifiable quote becomes `UNKNOWN`
 - only then does the streak transition run
 
@@ -176,14 +188,19 @@ principle exercise the deterministic transitions.
 python -m unittest discover -s tests -v
 ```
 
-21 tests covering unlock, latch, mismatch reset, `UNKNOWN` reset, max/min
+27 tests covering unlock, latch, mismatch reset, `UNKNOWN` reset, max/min
 interval, replay, stale pin, injection, timeout, pending blocking, owner/judge
 permissions, question immutability and configuration bounds.
 
 Quote verification gets its own group: a complete contiguous quote is accepted,
 the same quote with different whitespace is accepted, a quote stitched from two
-separate lines is rejected, a stitched quote cannot advance the gate, and a
-quote shorter than 12 characters is rejected.
+separate lines is rejected, a stitched quote cannot advance the gate, a quote
+shorter than 12 characters is rejected, and a quote that exists only beyond the
+excerpt is rejected.
+
+Excerpt and storage behaviour are covered separately: the truncation notice
+appears only for documents over 8,000 characters, and a long quote is stored
+truncated to 240 characters with a digest of the full text.
 
 ## Honest limits
 
@@ -201,6 +218,12 @@ quote shorter than 12 characters is rejected.
   revert receipt exists. The rejected arguments are recorded per case.
 - The repo is public and the fixtures live in it. Any fixture a user pins is a
   URL they supply; the contract does not verify origin, only immutability.
+- Injection defence is **probabilistic**, not structural. Fence markers are
+  neutralized and the prompt labels evidence as data, but a model can still be
+  persuaded. The live case shows one injection being ignored, not all of them.
+- Identifiers are SHA-256 when the runtime provides `hashlib`, with a documented
+  deterministic fallback otherwise. The contract cannot assert which branch the
+  deployed runtime took; `deploy/proof.json` does not classify it.
 - StudioNet is a test network. Nothing here has been independently audited.
 
 ## Repository layout

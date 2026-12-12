@@ -293,6 +293,65 @@ class PersistenceGateTests(unittest.TestCase):
     def test_short_quote_is_rejected(self):
         self.assertFalse(self.c._quote_is_verifiable(TEXTS[0], "outage"))
 
+    # -- excerpt limits -------------------------------------------------
+
+    def _long_source(self):
+        filler = "This paragraph contains unrelated operational filler text. " * 200
+        return filler + QUOTES[0]
+
+    def test_quote_beyond_the_excerpt_is_rejected(self):
+        SOURCES[URLS[0]] = self._long_source()
+        gid = self._create()
+        # The quote really is in the document, but past the 8,000 character
+        # excerpt the model never received.
+        event = self._judge(self._submit(gid, 0), "TRUE", QUOTES[0])
+        self.assertEqual(event["verdict"], "UNKNOWN")
+        self.assertEqual(event["reason"], "quote_not_verified")
+        self.assertEqual(self._streak(gid), 0)
+
+    def test_truncated_document_is_announced_in_the_prompt(self):
+        SOURCES[URLS[0]] = self._long_source()
+        gid = self._create()
+        self._judge(self._submit(gid, 0), "UNKNOWN", "")
+        prompt = genlayer.gl.eq_principle.captured_prompt
+        self.assertIn("EXCERPT NOTICE", prompt)
+        self.assertIn("answer UNKNOWN", prompt)
+
+    def test_short_document_has_no_excerpt_notice(self):
+        gid = self._create()
+        self._judge(self._submit(gid, 0), "TRUE", QUOTES[0])
+        prompt = genlayer.gl.eq_principle.captured_prompt
+        self.assertNotIn("EXCERPT NOTICE", prompt)
+
+    # -- storage bounds -------------------------------------------------
+
+    def test_stored_quote_is_bounded_and_hashed(self):
+        SOURCES[URLS[0]] = (QUOTES[0] + " ") * 20
+        long_quote = (QUOTES[0] + " ") * 20
+        gid = self._create()
+        event = self._judge(self._submit(gid, 0), "TRUE", long_quote)
+        self.assertEqual(event["verdict"], "TRUE")
+        self.assertTrue(event["quote_truncated"])
+        self.assertEqual(len(event["verbatim_quote"]), 240)
+        self.assertEqual(len(event["quote_sha256"]), 64)
+        stored = json.loads(self.c.get_check(event["check_id"]))
+        self.assertTrue(stored["quote_truncated"])
+        self.assertEqual(len(stored["verbatim_quote"]), 240)
+        self.assertEqual(stored["quote_sha256"], event["quote_sha256"])
+
+    # -- identifiers ----------------------------------------------------
+
+    def test_identifier_is_deterministic(self):
+        first = self.c._hex_id("gate", OWNER, QUESTION, "1")
+        second = self.c._hex_id("gate", OWNER, QUESTION, "1")
+        self.assertEqual(first, second)
+        self.assertTrue(first.startswith("0x"))
+        self.assertEqual(len(first), 66)
+
+    def test_identifier_separates_its_parts(self):
+        self.assertNotEqual(self.c._hex_id("ab", "c"), self.c._hex_id("a", "bc"))
+        self.assertNotEqual(self.c._hex_id("gate", OWNER, QUESTION, "1"), self.c._hex_id("gate", OWNER, QUESTION, "2"))
+
     # -- timing / lifecycle --------------------------------------------
 
     def test_expired_check_resets(self):
